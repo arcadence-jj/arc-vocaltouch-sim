@@ -127,9 +127,11 @@
             grid-template-columns: repeat(5, 1fr);
             grid-template-rows: repeat(2, 1fr);
             gap: 12px;
+            width: 100%;
         }
 
         .keycap-cell {
+            width: 100%;
             aspect-ratio: 1 / 1;
             position: relative;
             cursor: pointer;
@@ -281,6 +283,7 @@
     </div>
 
     <div class="demo-panel" id="demo-panel">
+        <button id="audio-start-btn" class="demo-btn" style="background: #ef4444; color: white;" type="button" onclick="initAudioSession()">TAP TO ENABLE AUDIO</button>
         <button id="ctrl-lang-btn" class="demo-btn" type="button" onclick="cycleLanguage()">Voice: ENGLISH</button>
         <button id="ctrl-night-btn" class="demo-btn night" type="button" onclick="toggleNightMode()">Mode: DAY (7AM-7PM)</button>
         <button id="ctrl-error-btn" class="demo-btn error" type="button" onclick="toggleRedErrorState()">Red Error State: OFF</button>
@@ -790,6 +793,22 @@
         // WEB AUDIO SYNTHESIZER + Web Speech readout (played through the
         // tablet's output, i.e. the connected Bluetooth speaker)
         // =====================================================================
+        function initAudioSession() {
+            ensureAudioCtx();
+            if ('speechSynthesis' in window) {
+                // Unlock iOS / iPad speech synthesis bug
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance("Audio enabled");
+                utter.volume = 0.1;
+                window.speechSynthesis.speak(utter);
+            }
+            const btn = document.getElementById('audio-start-btn');
+            if (btn) {
+                btn.innerText = "AUDIO ENABLED ✓";
+                btn.style.background = "#10b981";
+            }
+        }
+
         function ensureAudioCtx() {
             if (!audioCtx) {
                 const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -897,7 +916,7 @@
         window.onload = () => {
             link.setState({ bluetooth: 'connected', retrying: false });
             renderHud();
-            renderHardwareBoard();
+            setTimeout(renderHardwareBoard, 100);
             startMasterLoop();
         };
     </script>

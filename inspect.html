@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inspect Model Structure</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+    <script>
+        const scene = new THREE.Scene();
+        const loader = new THREE.GLTFLoader();
+        loader.load('assets/model.glb', (gltf) => {
+            console.log("Full Scene Graph:", gltf.scene);
+            gltf.scene.traverse((node) => {
+                if (node.isMesh) {
+                    console.log('Mesh found:', node.name, 'Parent:', node.parent ? node.parent.name : 'none');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
